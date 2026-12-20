@@ -230,7 +230,7 @@ color:var(--ink);
 	padding:0 52px;
 }
 .rating-viewport {
-	overflow:hidden;
+	overflow-x:clip;
 }
 .rating-grid {
 	display:flex;
