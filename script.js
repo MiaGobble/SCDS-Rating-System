@@ -17,17 +17,11 @@ const ratingDescription = {
   'FEB': 'Frequent AI usage for both implementation and planning, not impacting experience.',
   'FEE': 'Frequent AI usage for both implementation and planning, impacting experience.'
 };
-const ratingImages = {
-  'AAA': 'aaa.png', 'OIB': 'oib.png', 'OIE': 'oie.png', 'OPB': 'opb.png',
-  'OPE': 'ope.png', 'OEB': 'oeb.png', 'OEE': 'oee.png', 'FIB': 'fib.png',
-  'FIE': 'fie.png', 'FPB': 'fpb.png', 'FPE': 'fpe.png', 'FEB': 'feb.png',
-  'FEE': 'fee.png'
-};
 const quiz = document.querySelector('#quiz');
 const next = document.querySelector('#next');
 const back = document.querySelector('#back');
 const result = document.querySelector('#result');
-const downloadRating = document.querySelector('#download-rating');
+const downloadButtons = document.querySelectorAll('.download-rating');
 
 function drawQuestion() {
   const q = questions[current];
@@ -39,13 +33,16 @@ function drawQuestion() {
   next.innerHTML = current === questions.length - 1 ? 'See my rating <span aria-hidden="true">&#8594;</span>' : 'Next question <span aria-hidden="true">&#8594;</span>';
 }
 function showResult(rating) {
-  result.innerHTML = `<img class="result-rating-image" src="static/img/${ratingImages[rating]}" alt="${rating} rating"><div><b>${rating}</b><br>${ratingDescription[rating]}</div>`;
+  const image = `static/img/${rating.toLowerCase()}`;
+  result.innerHTML = `<img class="result-rating-image" src="${image}.png" alt="${rating} rating"><div><b>${rating}</b><br>${ratingDescription[rating]}</div>`;
   result.hidden = false;
   quiz.hidden = true;
   back.hidden = true;
-  downloadRating.href = `static/img/${ratingImages[rating]}`;
-  downloadRating.download = `${rating.toLowerCase()}-rating.png`;
-  downloadRating.hidden = false;
+  downloadButtons.forEach(button => {
+    button.href = `${image}.${button.dataset.format}`;
+    button.download = `${rating.toLowerCase()}-rating.${button.dataset.format}`;
+    button.hidden = false;
+  });
   next.hidden = false;
   next.dataset.retake = 'true';
   next.textContent = 'Retake the questionnaire';
@@ -53,7 +50,7 @@ function showResult(rating) {
 }
 function showRatingFromUrl() {
   const rating = new URLSearchParams(location.search).get('rating')?.toUpperCase();
-  if (!ratingImages[rating]) return;
+  if (!ratingDescription[rating]) return;
   showResult(rating);
   document.querySelector('#rate').scrollIntoView();
 }
@@ -64,9 +61,7 @@ function resetQuiz() {
   result.hidden = true;
   quiz.hidden = false;
   back.hidden = false;
-  downloadRating.hidden = true;
-  downloadRating.removeAttribute('href');
-  downloadRating.removeAttribute('download');
+  downloadButtons.forEach(button => { button.hidden = true; });
   next.hidden = false;
   next.dataset.retake = 'false';
   history.replaceState(null, '', location.pathname);

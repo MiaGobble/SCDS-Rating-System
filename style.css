@@ -404,6 +404,7 @@ border-color:var(--lime);
 }
 .quiz-actions {
 	display:flex;
+	flex-wrap:wrap;
 	
 		gap:12px;
 	margin-top:34px;
