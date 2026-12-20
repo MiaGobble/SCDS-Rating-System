@@ -1,0 +1,100 @@
+{
+  "letters": {
+    "frequency": {
+      "A": "absent",
+      "O": "occasional",
+      "F": "frequent"
+    },
+    "role": {
+      "A": "absent",
+      "I": "implementation",
+      "P": "planning",
+      "E": "both implementation and planning"
+    },
+    "scope": {
+      "A": "absent",
+      "B": "backend",
+      "E": "experience"
+    }
+  },
+  "ratings": {
+    "AAA": {
+      "description": "No AI usage.",
+      "link": "https://scds.igottic.com/?rating=AAA",
+      "badgeSvg": "https://scds.igottic.com/static/img/aaa.svg",
+      "badgePng": "https://scds.igottic.com/static/img/aaa.png"
+    },
+    "OIB": {
+      "description": "Occasional AI usage for implementation, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OIB",
+      "badgeSvg": "https://scds.igottic.com/static/img/oib.svg",
+      "badgePng": "https://scds.igottic.com/static/img/oib.png"
+    },
+    "OIE": {
+      "description": "Occasional AI usage for implementation, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OIE",
+      "badgeSvg": "https://scds.igottic.com/static/img/oie.svg",
+      "badgePng": "https://scds.igottic.com/static/img/oie.png"
+    },
+    "OPB": {
+      "description": "Occasional AI usage for planning, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OPB",
+      "badgeSvg": "https://scds.igottic.com/static/img/opb.svg",
+      "badgePng": "https://scds.igottic.com/static/img/opb.png"
+    },
+    "OPE": {
+      "description": "Occasional AI usage for planning, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OPE",
+      "badgeSvg": "https://scds.igottic.com/static/img/ope.svg",
+      "badgePng": "https://scds.igottic.com/static/img/ope.png"
+    },
+    "OEB": {
+      "description": "Occasional AI usage for both implementation and planning, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OEB",
+      "badgeSvg": "https://scds.igottic.com/static/img/oeb.svg",
+      "badgePng": "https://scds.igottic.com/static/img/oeb.png"
+    },
+    "OEE": {
+      "description": "Occasional AI usage for both implementation and planning, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=OEE",
+      "badgeSvg": "https://scds.igottic.com/static/img/oee.svg",
+      "badgePng": "https://scds.igottic.com/static/img/oee.png"
+    },
+    "FIB": {
+      "description": "Frequent AI usage for implementation, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FIB",
+      "badgeSvg": "https://scds.igottic.com/static/img/fib.svg",
+      "badgePng": "https://scds.igottic.com/static/img/fib.png"
+    },
+    "FIE": {
+      "description": "Frequent AI usage for implementation, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FIE",
+      "badgeSvg": "https://scds.igottic.com/static/img/fie.svg",
+      "badgePng": "https://scds.igottic.com/static/img/fie.png"
+    },
+    "FPB": {
+      "description": "Frequent AI usage for planning, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FPB",
+      "badgeSvg": "https://scds.igottic.com/static/img/fpb.svg",
+      "badgePng": "https://scds.igottic.com/static/img/fpb.png"
+    },
+    "FPE": {
+      "description": "Frequent AI usage for planning, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FPE",
+      "badgeSvg": "https://scds.igottic.com/static/img/fpe.svg",
+      "badgePng": "https://scds.igottic.com/static/img/fpe.png"
+    },
+    "FEB": {
+      "description": "Frequent AI usage for both implementation and planning, not impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FEB",
+      "badgeSvg": "https://scds.igottic.com/static/img/feb.svg",
+      "badgePng": "https://scds.igottic.com/static/img/feb.png"
+    },
+    "FEE": {
+      "description": "Frequent AI usage for both implementation and planning, impacting experience.",
+      "link": "https://scds.igottic.com/?rating=FEE",
+      "badgeSvg": "https://scds.igottic.com/static/img/fee.svg",
+      "badgePng": "https://scds.igottic.com/static/img/fee.png"
+    }
+  }
+}

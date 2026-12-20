@@ -1,22 +1,8 @@
 let questions = [];
 let current = 0;
 let answers = [];
+let ratings = {};
 
-const ratingDescription = {
-  'AAA': 'No AI usage.',
-  'OIB': 'Occasional AI usage for implementation, not impacting experience.',
-  'OIE': 'Occasional AI usage for implementation, impacting experience.',
-  'OPB': 'Occasional AI usage for planning, not impacting experience.',
-  'OPE': 'Occasional AI usage for planning, impacting experience.',
-  'OEB': 'Occasional AI usage for both implementation and planning, not impacting experience.',
-  'OEE': 'Occasional AI usage for both implementation and planning, impacting experience.',
-  'FIB': 'Frequent AI usage for implementation, not impacting experience.',
-  'FIE': 'Frequent AI usage for implementation, impacting experience.',
-  'FPB': 'Frequent AI usage for planning, not impacting experience.',
-  'FPE': 'Frequent AI usage for planning, impacting experience.',
-  'FEB': 'Frequent AI usage for both implementation and planning, not impacting experience.',
-  'FEE': 'Frequent AI usage for both implementation and planning, impacting experience.'
-};
 const quiz = document.querySelector('#quiz');
 const next = document.querySelector('#next');
 const back = document.querySelector('#back');
@@ -34,7 +20,7 @@ function drawQuestion() {
 }
 function showResult(rating) {
   const image = `static/img/${rating.toLowerCase()}`;
-  result.innerHTML = `<img class="result-rating-image" src="${image}.png" alt="${rating} rating"><div><b>${rating}</b><br>${ratingDescription[rating]}</div>`;
+  result.innerHTML = `<img class="result-rating-image" src="${image}.png" alt="${rating} rating"><div><b>${rating}</b><br>${ratings[rating].description}</div>`;
   result.hidden = false;
   quiz.hidden = true;
   back.hidden = true;
@@ -50,7 +36,7 @@ function showResult(rating) {
 }
 function showRatingFromUrl() {
   const rating = new URLSearchParams(location.search).get('rating')?.toUpperCase();
-  if (!ratingDescription[rating]) return;
+  if (!ratings[rating]) return;
   showResult(rating);
   document.querySelector('#rate').scrollIntoView();
 }
@@ -116,12 +102,16 @@ function setupRatingCarousel() {
 
 setupRatingCarousel();
 
-async function loadQuestions() {
+async function fetchJson(file) {
+  const response = await fetch(file);
+  if (!response.ok) throw new Error(`Could not load ${file} (${response.status})`);
+  return response.json();
+}
+async function loadQuestionnaire() {
   try {
-    const response = await fetch('questions.json');
-    if (!response.ok) throw new Error(`Could not load questions.json (${response.status})`);
-    const data = await response.json();
-    questions = data.questions;
+    const [questionData, ratingData] = await Promise.all([fetchJson('questions.json'), fetchJson('ratings.json')]);
+    questions = questionData.questions;
+    ratings = ratingData.ratings;
     answers = Array(questions.length).fill(null);
     drawQuestion();
     showRatingFromUrl();
@@ -131,4 +121,4 @@ async function loadQuestions() {
     console.error(error);
   }
 }
-loadQuestions();
+loadQuestionnaire();

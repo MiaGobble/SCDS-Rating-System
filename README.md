@@ -18,7 +18,7 @@ A rating now consists of three letters:
 AAA means no AI was used anywhere in development. The rating does not speak to product quality.
 
 ## How It's Calculated
-The questionnaire directly defines the rating. It no longer calculates a score behind the scenes in V2. The question and answer data is stored in `questions.json`.
+The questionnaire directly defines the rating. It no longer calculates a score behind the scenes in V2. The question and answer data is stored in `questions.json`, and each rating's description and badge links are in `ratings.json`.
 
 ## Resources
 You can get the up-to-date image content inside of `static/img`, such as rating icons.

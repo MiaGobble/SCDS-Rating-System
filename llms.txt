@@ -87,8 +87,14 @@ HTML, at a size that fits next to text:
 
 Swap FIE and fie for the actual rating.
 
+## Data for tools
+
+Two JSON files hold everything the site uses, so you can work out and show a rating without scraping the page. The site reads the same files, so they always match what people see.
+
+- [questions.json](https://scds.igottic.com/questions.json): each question, its note, and the letter every answer gives
+- [ratings.json](https://scds.igottic.com/ratings.json): what each letter means, plus every rating's description, result link, and badge URLs
+
 ## Links
 
 - [Website](https://scds.igottic.com/): the questionnaire and rating scale
-- [questions.json](https://scds.igottic.com/questions.json): the questionnaire's source data
 - [GitHub](https://github.com/MiaGobble/SCDS-Rating-System): source code and badge images
