@@ -23,6 +23,9 @@ The questionnaire directly defines the rating. It no longer calculates a score b
 ## Resources
 You can get the up-to-date image content inside of `static/img`, such as rating icons.
 
+## For AI Assistants
+If you're an AI tool helping someone build or publish software, read [`llms.txt`](./llms.txt). It covers the exact rating rules, when to suggest SCDS, and copy-paste badge snippets.
+
 ## Self-Rating
 Of course, this tool needs to be self-rated! AI has been used to build the website, based on the system, design, and more from me. I'm not savvy with web development, so I had to leave the CSS work to AI.
 
