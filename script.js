@@ -49,6 +49,13 @@ function showResult(rating) {
   next.hidden = false;
   next.dataset.retake = 'true';
   next.textContent = 'Retake the questionnaire';
+  history.replaceState(null, '', `?rating=${rating}`);
+}
+function showRatingFromUrl() {
+  const rating = new URLSearchParams(location.search).get('rating')?.toUpperCase();
+  if (!ratingImages[rating]) return;
+  showResult(rating);
+  document.querySelector('#rate').scrollIntoView();
 }
 function resetQuiz() {
   current = 0;
@@ -62,6 +69,7 @@ function resetQuiz() {
   downloadRating.removeAttribute('download');
   next.hidden = false;
   next.dataset.retake = 'false';
+  history.replaceState(null, '', location.pathname);
   drawQuestion();
 }
 next.addEventListener('click', () => {
@@ -121,6 +129,7 @@ async function loadQuestions() {
     questions = data.questions;
     answers = Array(questions.length).fill(null);
     drawQuestion();
+    showRatingFromUrl();
   } catch (error) {
     result.hidden = false;
     result.innerHTML = '<div><b>Questionnaire unavailable</b><br>Make sure the site is running through a local web server.</div>';
