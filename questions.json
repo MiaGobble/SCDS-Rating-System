@@ -8,19 +8,22 @@
         {"text": "No", "rating": "AAA"}
       ]
     },
+
     {
-      "text": "How often has AI been used in your project?",
-      "note": "This is fairly subjective, but try to use the “20%” rule: if you believe your AI usage impacts more than ~20% of your work, it’s frequent.",
+      "text": "Does AI make design decisions, impact most of the codebase (>~50%), or is used for everything?",
+      "note": "Include AI usage that you have oversight over.",
       "options": [
-        {"text": "Occasional usage across the entire project", "rating": "O"},
-        {"text": "Frequent usage across the entire project", "rating": "F"},
+        {"text": "It makes no design decisions, but has a significant impact on the project", "rating": "F"},
+        {"text": "It makes no design decisions, with less than ~50% impact on the project", "rating": "O"},
+        {"text": "I vibe coded everything with AI", "rating": "F"},
         {"text": "Difficult to know, but AI was never used for entire features", "rating": "O"},
         {"text": "Difficult to know, but AI has been used for entire features", "rating": "F"}
       ]
     },
+
     {
       "text": "What was the role of AI in your project?",
-      "note": "If the AI ever wrote code itself, it counts as implementation. Other uses of AI count as planning.",
+      "note": "If the AI ever wrote code itself, it counts as implementation. Other uses of AI, like ideating, prototyping, etc count as planning.",
       "options": [
         {"text": "AI was used for implementation", "rating": "I"},
         {"text": "AI was used for planning", "rating": "P"},
@@ -28,13 +31,14 @@
         {"text": "Unsure, I just prompted AI to do what I want", "rating": "E"}
       ]
     },
+
     {
-      "text": "What was the scope of AI usage?",
+      "text": "Does AI impact anything the user sees or interacts with?",
       "note": "Anything that does not impact the user experience counts as backend, including prototyping, CI/CD, utility modules, etc. Anything else is in-experience.",
       "options": [
-        {"text": "Exclusively in backend", "rating": "B"},
-        {"text": "Exclusively in experience", "rating": "E"},
-        {"text": "For both backend and experience", "rating": "E"}
+        {"text": "No, it's purely backend", "rating": "B"},
+        {"text": "Yes, but it's purely experience, not backend", "rating": "E"},
+        {"text": "Yes, it impacts both backend and experience", "rating": "E"}
       ]
     }
   ]
